@@ -1507,7 +1507,7 @@ export function GenericPage({
 }: {
   kind: "landlords" | "tenants" | "documents" | "reports" | "notifications" | "settings";
 }) {
-  const config: Record<typeof kind, [string, string]> = {
+  const configs: Record<typeof kind, [string, string]> = {
     landlords: ["Proprietários", "Centralize imóveis, receitas e repasses de cada proprietário."],
     tenants: ["Inquilinos", "Acompanhe contratos, pagamentos e solicitações dos inquilinos."],
     documents: ["Documentos", "Organize contratos, laudos, autorizações e comprovantes."],
@@ -1517,7 +1517,8 @@ export function GenericPage({
       "Prioridades financeiras, contratuais e operacionais.",
     ],
     settings: ["Configurações", "Gerencie regras, usuários e preferências da imobiliária."],
-  }[kind];
+  };
+  const config = configs[kind];
   return (
     <AppShell>
       <PageHeader title={config[0]} subtitle={config[1]}>
