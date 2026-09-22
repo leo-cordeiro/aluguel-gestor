@@ -581,7 +581,7 @@ export function ListingPage({
 }: {
   type: "properties" | "contracts" | "charges" | "payments" | "transfers" | "maintenance";
 }) {
-  const config = {
+  const config: Record<typeof kind, [string, string]> = {
     properties: ["Imóveis", "Gerencie todos os imóveis da sua carteira de locações.", properties],
     contracts: ["Contratos de locação", "Acompanhe vigências, reajustes e renovações.", contracts],
     charges: ["Cobranças", "Monitore cobranças previstas, geradas e recebidas.", charges],
@@ -1567,9 +1567,9 @@ function GenericDirectory({ kind }: { kind: string }) {
       {people.map((x, i) => (
         <div className="directory-card" key={x[0]}>
           <span className="avatar large">
-            {x[0]
+            {(x[0] ?? "")
               .split(" ")
-              .map((y) => y[0])
+              .map((y) => y.charAt(0))
               .slice(0, 2)
               .join("")}
           </span>
