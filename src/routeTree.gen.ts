@@ -10,33 +10,265 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChargesRouteImport } from './routes/charges'
+import { Route as ContractsRouteImport } from './routes/contracts'
+import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as LandlordsRouteImport } from './routes/landlords'
+import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PaymentsRouteImport } from './routes/payments'
+import { Route as PropertiesRouteImport } from './routes/properties'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TenantsRouteImport } from './routes/tenants'
+import { Route as TransfersRouteImport } from './routes/transfers'
+import { Route as ChargesChargeIdRouteImport } from './routes/charges.$chargeId'
+import { Route as ContractsContractIdRouteImport } from './routes/contracts.$contractId'
+import { Route as MaintenanceRequestIdRouteImport } from './routes/maintenance.$requestId'
+import { Route as PropertiesPropertyIdRouteImport } from './routes/properties.$propertyId'
+import { Route as PropertiesNewRouteImport } from './routes/properties.new'
+import { Route as TransfersOwnerIdRouteImport } from './routes/transfers.$ownerId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChargesRoute = ChargesRouteImport.update({
+  id: '/charges',
+  path: '/charges',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContractsRoute = ContractsRouteImport.update({
+  id: '/contracts',
+  path: '/contracts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandlordsRoute = LandlordsRouteImport.update({
+  id: '/landlords',
+  path: '/landlords',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaintenanceRoute = MaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentsRoute = PaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertiesRoute = PropertiesRouteImport.update({
+  id: '/properties',
+  path: '/properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TenantsRoute = TenantsRouteImport.update({
+  id: '/tenants',
+  path: '/tenants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransfersRoute = TransfersRouteImport.update({
+  id: '/transfers',
+  path: '/transfers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChargesChargeIdRoute = ChargesChargeIdRouteImport.update({
+  id: '/$chargeId',
+  path: '/$chargeId',
+  getParentRoute: () => ChargesRoute,
+} as any)
+const ContractsContractIdRoute = ContractsContractIdRouteImport.update({
+  id: '/$contractId',
+  path: '/$contractId',
+  getParentRoute: () => ContractsRoute,
+} as any)
+const MaintenanceRequestIdRoute = MaintenanceRequestIdRouteImport.update({
+  id: '/$requestId',
+  path: '/$requestId',
+  getParentRoute: () => MaintenanceRoute,
+} as any)
+const PropertiesPropertyIdRoute = PropertiesPropertyIdRouteImport.update({
+  id: '/$propertyId',
+  path: '/$propertyId',
+  getParentRoute: () => PropertiesRoute,
+} as any)
+const PropertiesNewRoute = PropertiesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => PropertiesRoute,
+} as any)
+const TransfersOwnerIdRoute = TransfersOwnerIdRouteImport.update({
+  id: '/$ownerId',
+  path: '/$ownerId',
+  getParentRoute: () => TransfersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/charges': typeof ChargesRouteWithChildren
+  '/contracts': typeof ContractsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/landlords': typeof LandlordsRoute
+  '/maintenance': typeof MaintenanceRouteWithChildren
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/properties': typeof PropertiesRouteWithChildren
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/tenants': typeof TenantsRoute
+  '/transfers': typeof TransfersRouteWithChildren
+  '/charges/$chargeId': typeof ChargesChargeIdRoute
+  '/contracts/$contractId': typeof ContractsContractIdRoute
+  '/maintenance/$requestId': typeof MaintenanceRequestIdRoute
+  '/properties/$propertyId': typeof PropertiesPropertyIdRoute
+  '/properties/new': typeof PropertiesNewRoute
+  '/transfers/$ownerId': typeof TransfersOwnerIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/charges': typeof ChargesRouteWithChildren
+  '/contracts': typeof ContractsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/landlords': typeof LandlordsRoute
+  '/maintenance': typeof MaintenanceRouteWithChildren
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/properties': typeof PropertiesRouteWithChildren
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/tenants': typeof TenantsRoute
+  '/transfers': typeof TransfersRouteWithChildren
+  '/charges/$chargeId': typeof ChargesChargeIdRoute
+  '/contracts/$contractId': typeof ContractsContractIdRoute
+  '/maintenance/$requestId': typeof MaintenanceRequestIdRoute
+  '/properties/$propertyId': typeof PropertiesPropertyIdRoute
+  '/properties/new': typeof PropertiesNewRoute
+  '/transfers/$ownerId': typeof TransfersOwnerIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/charges': typeof ChargesRouteWithChildren
+  '/contracts': typeof ContractsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/landlords': typeof LandlordsRoute
+  '/maintenance': typeof MaintenanceRouteWithChildren
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/properties': typeof PropertiesRouteWithChildren
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/tenants': typeof TenantsRoute
+  '/transfers': typeof TransfersRouteWithChildren
+  '/charges/$chargeId': typeof ChargesChargeIdRoute
+  '/contracts/$contractId': typeof ContractsContractIdRoute
+  '/maintenance/$requestId': typeof MaintenanceRequestIdRoute
+  '/properties/$propertyId': typeof PropertiesPropertyIdRoute
+  '/properties/new': typeof PropertiesNewRoute
+  '/transfers/$ownerId': typeof TransfersOwnerIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/charges'
+    | '/contracts'
+    | '/documents'
+    | '/landlords'
+    | '/maintenance'
+    | '/notifications'
+    | '/payments'
+    | '/properties'
+    | '/reports'
+    | '/settings'
+    | '/tenants'
+    | '/transfers'
+    | '/charges/$chargeId'
+    | '/contracts/$contractId'
+    | '/maintenance/$requestId'
+    | '/properties/$propertyId'
+    | '/properties/new'
+    | '/transfers/$ownerId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/charges'
+    | '/contracts'
+    | '/documents'
+    | '/landlords'
+    | '/maintenance'
+    | '/notifications'
+    | '/payments'
+    | '/properties'
+    | '/reports'
+    | '/settings'
+    | '/tenants'
+    | '/transfers'
+    | '/charges/$chargeId'
+    | '/contracts/$contractId'
+    | '/maintenance/$requestId'
+    | '/properties/$propertyId'
+    | '/properties/new'
+    | '/transfers/$ownerId'
+  id:
+    | '__root__'
+    | '/'
+    | '/charges'
+    | '/contracts'
+    | '/documents'
+    | '/landlords'
+    | '/maintenance'
+    | '/notifications'
+    | '/payments'
+    | '/properties'
+    | '/reports'
+    | '/settings'
+    | '/tenants'
+    | '/transfers'
+    | '/charges/$chargeId'
+    | '/contracts/$contractId'
+    | '/maintenance/$requestId'
+    | '/properties/$propertyId'
+    | '/properties/new'
+    | '/transfers/$ownerId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChargesRoute: typeof ChargesRouteWithChildren
+  ContractsRoute: typeof ContractsRouteWithChildren
+  DocumentsRoute: typeof DocumentsRoute
+  LandlordsRoute: typeof LandlordsRoute
+  MaintenanceRoute: typeof MaintenanceRouteWithChildren
+  NotificationsRoute: typeof NotificationsRoute
+  PaymentsRoute: typeof PaymentsRoute
+  PropertiesRoute: typeof PropertiesRouteWithChildren
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  TenantsRoute: typeof TenantsRoute
+  TransfersRoute: typeof TransfersRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +280,210 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/charges': {
+      id: '/charges'
+      path: '/charges'
+      fullPath: '/charges'
+      preLoaderRoute: typeof ChargesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contracts': {
+      id: '/contracts'
+      path: '/contracts'
+      fullPath: '/contracts'
+      preLoaderRoute: typeof ContractsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landlords': {
+      id: '/landlords'
+      path: '/landlords'
+      fullPath: '/landlords'
+      preLoaderRoute: typeof LandlordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maintenance': {
+      id: '/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payments': {
+      id: '/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof PaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/properties': {
+      id: '/properties'
+      path: '/properties'
+      fullPath: '/properties'
+      preLoaderRoute: typeof PropertiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tenants': {
+      id: '/tenants'
+      path: '/tenants'
+      fullPath: '/tenants'
+      preLoaderRoute: typeof TenantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transfers': {
+      id: '/transfers'
+      path: '/transfers'
+      fullPath: '/transfers'
+      preLoaderRoute: typeof TransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/charges/$chargeId': {
+      id: '/charges/$chargeId'
+      path: '/$chargeId'
+      fullPath: '/charges/$chargeId'
+      preLoaderRoute: typeof ChargesChargeIdRouteImport
+      parentRoute: typeof ChargesRoute
+    }
+    '/contracts/$contractId': {
+      id: '/contracts/$contractId'
+      path: '/$contractId'
+      fullPath: '/contracts/$contractId'
+      preLoaderRoute: typeof ContractsContractIdRouteImport
+      parentRoute: typeof ContractsRoute
+    }
+    '/maintenance/$requestId': {
+      id: '/maintenance/$requestId'
+      path: '/$requestId'
+      fullPath: '/maintenance/$requestId'
+      preLoaderRoute: typeof MaintenanceRequestIdRouteImport
+      parentRoute: typeof MaintenanceRoute
+    }
+    '/properties/$propertyId': {
+      id: '/properties/$propertyId'
+      path: '/$propertyId'
+      fullPath: '/properties/$propertyId'
+      preLoaderRoute: typeof PropertiesPropertyIdRouteImport
+      parentRoute: typeof PropertiesRoute
+    }
+    '/properties/new': {
+      id: '/properties/new'
+      path: '/new'
+      fullPath: '/properties/new'
+      preLoaderRoute: typeof PropertiesNewRouteImport
+      parentRoute: typeof PropertiesRoute
+    }
+    '/transfers/$ownerId': {
+      id: '/transfers/$ownerId'
+      path: '/$ownerId'
+      fullPath: '/transfers/$ownerId'
+      preLoaderRoute: typeof TransfersOwnerIdRouteImport
+      parentRoute: typeof TransfersRoute
+    }
   }
 }
 
+interface ChargesRouteChildren {
+  ChargesChargeIdRoute: typeof ChargesChargeIdRoute
+}
+
+const ChargesRouteChildren: ChargesRouteChildren = {
+  ChargesChargeIdRoute: ChargesChargeIdRoute,
+}
+
+const ChargesRouteWithChildren =
+  ChargesRoute._addFileChildren(ChargesRouteChildren)
+
+interface ContractsRouteChildren {
+  ContractsContractIdRoute: typeof ContractsContractIdRoute
+}
+
+const ContractsRouteChildren: ContractsRouteChildren = {
+  ContractsContractIdRoute: ContractsContractIdRoute,
+}
+
+const ContractsRouteWithChildren = ContractsRoute._addFileChildren(
+  ContractsRouteChildren,
+)
+
+interface MaintenanceRouteChildren {
+  MaintenanceRequestIdRoute: typeof MaintenanceRequestIdRoute
+}
+
+const MaintenanceRouteChildren: MaintenanceRouteChildren = {
+  MaintenanceRequestIdRoute: MaintenanceRequestIdRoute,
+}
+
+const MaintenanceRouteWithChildren = MaintenanceRoute._addFileChildren(
+  MaintenanceRouteChildren,
+)
+
+interface PropertiesRouteChildren {
+  PropertiesPropertyIdRoute: typeof PropertiesPropertyIdRoute
+  PropertiesNewRoute: typeof PropertiesNewRoute
+}
+
+const PropertiesRouteChildren: PropertiesRouteChildren = {
+  PropertiesPropertyIdRoute: PropertiesPropertyIdRoute,
+  PropertiesNewRoute: PropertiesNewRoute,
+}
+
+const PropertiesRouteWithChildren = PropertiesRoute._addFileChildren(
+  PropertiesRouteChildren,
+)
+
+interface TransfersRouteChildren {
+  TransfersOwnerIdRoute: typeof TransfersOwnerIdRoute
+}
+
+const TransfersRouteChildren: TransfersRouteChildren = {
+  TransfersOwnerIdRoute: TransfersOwnerIdRoute,
+}
+
+const TransfersRouteWithChildren = TransfersRoute._addFileChildren(
+  TransfersRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChargesRoute: ChargesRouteWithChildren,
+  ContractsRoute: ContractsRouteWithChildren,
+  DocumentsRoute: DocumentsRoute,
+  LandlordsRoute: LandlordsRoute,
+  MaintenanceRoute: MaintenanceRouteWithChildren,
+  NotificationsRoute: NotificationsRoute,
+  PaymentsRoute: PaymentsRoute,
+  PropertiesRoute: PropertiesRouteWithChildren,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  TenantsRoute: TenantsRoute,
+  TransfersRoute: TransfersRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
