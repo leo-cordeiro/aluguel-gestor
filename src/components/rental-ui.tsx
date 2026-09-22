@@ -581,7 +581,7 @@ export function ListingPage({
 }: {
   type: "properties" | "contracts" | "charges" | "payments" | "transfers" | "maintenance";
 }) {
-  const config: Record<typeof kind, [string, string]> = {
+  const config = {
     properties: ["Imóveis", "Gerencie todos os imóveis da sua carteira de locações.", properties],
     contracts: ["Contratos de locação", "Acompanhe vigências, reajustes e renovações.", contracts],
     charges: ["Cobranças", "Monitore cobranças previstas, geradas e recebidas.", charges],
@@ -1507,7 +1507,7 @@ export function GenericPage({
 }: {
   kind: "landlords" | "tenants" | "documents" | "reports" | "notifications" | "settings";
 }) {
-  const config = {
+  const config: Record<typeof kind, [string, string]> = {
     landlords: ["Proprietários", "Centralize imóveis, receitas e repasses de cada proprietário."],
     tenants: ["Inquilinos", "Acompanhe contratos, pagamentos e solicitações dos inquilinos."],
     documents: ["Documentos", "Organize contratos, laudos, autorizações e comprovantes."],
