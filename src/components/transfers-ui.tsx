@@ -77,7 +77,7 @@ export function TransfersPage() {
  const {session,query,demo}=useTransfersData();const [login,setLogin]=useState(false);const [search,setSearch]=useState('');const [status,setStatus]=useState('all');const [period,setPeriod]=useState('2026-10');const [accountId,setAccountId]=useState('');const [selected,setSelected]=useState<string[]>([]);const [approval,setApproval]=useState(false);
  const accounts=demo?[demoAccount]:query.data?.accounts??[];const account=accounts.find(a=>a.id===accountId)??accounts[0];
  const rows=(demo?demoTransfers:query.data?.transfers??[]).filter(t=>t.account_id===account?.id && t.period.startsWith(period));
- const summary=account?financialSummary(rows,account.available_cents):null;
+  const summary=account?financialSummary((demo?demoTransfers:query.data?.transfers??[]).filter(t=>t.account_id===account.id),account.available_cents):null;
  const canApprove=!demo&&query.data?.roles.some(r=>r.account_id===account?.id&&['administrador','financeiro'].includes(r.role));
  const free=account?account.available_cents-(summary?.reserved??0):0;
  const eligible=(t:Transfer)=>!!canApprove&&validationReasons(t,free).length===0;
