@@ -227,10 +227,10 @@
   .transfer-balance p { margin-top: 3px; }
   .toolbar.transfer-toolbar { flex-wrap: wrap; align-items: center; }
   .toolbar.transfer-toolbar > [data-slot="select-trigger"] { width: auto; min-width: 160px; }
-  .transfer-toolbar input[type="month"] { display: flex; width: 100%; min-width: 0; text-align: left; }
+  .transfer-toolbar input[type="month"] { position: relative; display: flex; width: 100%; min-width: 0; padding-right: 36px; text-align: left; }
   .transfer-toolbar input[type="month"]::-webkit-date-and-time-value { text-align: left; }
   .transfer-toolbar input[type="month"]::-webkit-datetime-edit { flex: 1; width: calc(100% - 20px); min-width: 0; padding: 0; }
-  .transfer-toolbar input[type="month"]::-webkit-calendar-picker-indicator { flex: none; margin-left: auto; margin-right: 0; }
+  .transfer-toolbar input[type="month"]::-webkit-calendar-picker-indicator { position: absolute; right: 12px; flex: none; margin: 0; }
   .transfer-search-status { display: grid; grid-template-columns: minmax(0,14fr) minmax(0,3fr) minmax(0,3fr); gap: 8px; width: 100%; min-width: 0; }
   .transfer-table { overflow-x: auto; }
   .transfer-table table { min-width: 1130px; }
