@@ -219,6 +219,9 @@
   .transfer-kpis .kpi strong { font-size: 19px; }
   .transfer-notice { margin: 0 0 18px; align-items: flex-start; }
   .transfer-notice svg { flex: none; margin-top: 2px; }
+  .alert-box.transfer-notice:has(> span) { align-items: center; }
+  .alert-box.transfer-notice:has(> span) > svg { width: 16px; height: 16px; margin-top: 0; }
+  .alert-box.transfer-notice > span { min-width: 0; }
   .transfer-notice li { margin-top: 4px; }
   .transfer-balance { margin: -10px 0 18px; }
   .transfer-balance p { margin-top: 3px; }
