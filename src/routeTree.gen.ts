@@ -27,6 +27,7 @@ import { Route as ContractsContractIdRouteImport } from './routes/contracts.$con
 import { Route as MaintenanceRequestIdRouteImport } from './routes/maintenance.$requestId'
 import { Route as PropertiesPropertyIdRouteImport } from './routes/properties.$propertyId'
 import { Route as PropertiesNewRouteImport } from './routes/properties.new'
+import { Route as TransfersIndexRouteImport } from './routes/transfers.index'
 import { Route as TransfersOwnerIdRouteImport } from './routes/transfers.$ownerId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -119,6 +120,11 @@ const PropertiesNewRoute = PropertiesNewRouteImport.update({
   path: '/new',
   getParentRoute: () => PropertiesRoute,
 } as any)
+const TransfersIndexRoute = TransfersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TransfersRoute,
+} as any)
 const TransfersOwnerIdRoute = TransfersOwnerIdRouteImport.update({
   id: '/$ownerId',
   path: '/$ownerId',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/transfers/': typeof TransfersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -159,13 +166,13 @@ export interface FileRoutesByTo {
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/tenants': typeof TenantsRoute
-  '/transfers': typeof TransfersRouteWithChildren
   '/charges/$chargeId': typeof ChargesChargeIdRoute
   '/contracts/$contractId': typeof ContractsContractIdRoute
   '/maintenance/$requestId': typeof MaintenanceRequestIdRoute
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/transfers': typeof TransfersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -188,6 +195,7 @@ export interface FileRoutesById {
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/transfers/': typeof TransfersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -211,6 +219,7 @@ export interface FileRouteTypes {
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/transfers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -225,13 +234,13 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/tenants'
-    | '/transfers'
     | '/charges/$chargeId'
     | '/contracts/$contractId'
     | '/maintenance/$requestId'
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/transfers'
   id:
     | '__root__'
     | '/'
@@ -253,6 +262,7 @@ export interface FileRouteTypes {
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/transfers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -399,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropertiesNewRouteImport
       parentRoute: typeof PropertiesRoute
     }
+    '/transfers/': {
+      id: '/transfers/'
+      path: '/'
+      fullPath: '/transfers/'
+      preLoaderRoute: typeof TransfersIndexRouteImport
+      parentRoute: typeof TransfersRoute
+    }
     '/transfers/$ownerId': {
       id: '/transfers/$ownerId'
       path: '/$ownerId'
@@ -460,10 +477,12 @@ const PropertiesRouteWithChildren = PropertiesRoute._addFileChildren(
 
 interface TransfersRouteChildren {
   TransfersOwnerIdRoute: typeof TransfersOwnerIdRoute
+  TransfersIndexRoute: typeof TransfersIndexRoute
 }
 
 const TransfersRouteChildren: TransfersRouteChildren = {
   TransfersOwnerIdRoute: TransfersOwnerIdRoute,
+  TransfersIndexRoute: TransfersIndexRoute,
 }
 
 const TransfersRouteWithChildren = TransfersRoute._addFileChildren(
