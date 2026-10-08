@@ -45,7 +45,7 @@ function FinancialSummary({rows,account,demo}:{rows:Transfer[];account:Account;d
   <Kpi label="Necessário para este mês" value={money(summary.required)} detail="Total líquido do período" />
   <Kpi label="Já repassado" value={money(summary.sent)} detail="Somente envios confirmados" tone="success" />
   <Kpi label="Pendente" value={money(summary.pending)} detail={`${money(summary.reserved)} reservado em aprovações`} />
-  <Kpi label="Atenção" value={String(summary.attention)} detail="Repasses com inconsistências" tone={summary.attention?'danger':undefined} />
+  <Kpi label="Atenção" value={String(summary.attention)} detail="Repasses com inconsistências" {...(summary.attention?{tone:'danger' as const}:{})} />
  </section><div className={summary.deficit?'alert-box transfer-balance':'verified transfer-balance'} role="status">
  {summary.deficit?<AlertCircle/>:<ShieldCheck/>}<div><b>{summary.deficit?'Saldo insuficiente para realizar todos os repasses.':'Saldo suficiente para realizar todos os repasses.'}</b><p>{summary.deficit?`Déficit: ${money(summary.deficit)}`:`Saldo após repasses: ${money(summary.after)}`}</p></div>
  </div></>;
@@ -109,16 +109,17 @@ export function TransfersPage() {
 }
 
 export function TransferDetailPage({ownerId}:{ownerId:string}) {
- const {session,query,demo}=useTransfersData();const [login,setLogin]=useState(false);const [approval,setApproval]=useState(false);
- const rows=(demo?demoTransfers:query.data?.transfers??[]).filter(t=>t.owner_slug===ownerId);const transfer=rows[0];const account=demo?demoAccount:query.data?.accounts.find(a=>a.id===transfer?.account_id);
+ const {session,query,demo}=useTransfersData();const [login,setLogin]=useState(false);const [approval,setApproval]=useState(false);const [transferId,setTransferId]=useState('');
+ const rows=(demo?demoTransfers:query.data?.transfers??[]).filter(t=>t.owner_slug===ownerId);const transfer=rows.find(t=>t.id===transferId)??rows[0];const account=demo?demoAccount:query.data?.accounts.find(a=>a.id===transfer?.account_id);
  const canApprove=!demo&&query.data?.roles.some(r=>r.account_id===account?.id&&['administrador','financeiro'].includes(r.role));
  const free=account?account.available_cents-financialSummary((query.data?.transfers??[]).filter(t=>t.account_id===account.id),account.available_cents).reserved:0;
  const reasons=transfer?validationReasons(transfer,demo?demoAccount.available_cents:free):[];
- const audit=query.data?.audit.filter(e=>rows.some(t=>t.id===e.transfer_id))??[];
+ const audit=query.data?.audit.filter(e=>e.transfer_id===transfer?.id)??[];
  return <AppShell><div className="breadcrumb"><Link to="/transfers"><ArrowLeft/>Repasses</Link><span>/</span>{transfer?.owner_name??'Detalhes'}</div>
  {session.loading||(!demo&&query.isPending)?<Skeleton className="h-72 w-full"/>:query.isError&&!demo?<div role="alert" className="search-empty"><b>Não foi possível carregar o demonstrativo.</b><Button variant="outline" onClick={()=>query.refetch()}>Tentar novamente</Button></div>:!transfer||!account?<div className="search-empty"><b>Repasse não encontrado ou sem autorização</b><Button asChild variant="outline"><Link to="/transfers">Voltar para Repasses</Link></Button></div>:<>
  <PageHeader title={`Repasse — ${transfer.owner_name}`} subtitle={`Competência: ${periodName(transfer.period)}`}><Button variant="outline" onClick={()=>exportStatement(rows)}><Download/>Baixar demonstrativo</Button>{demo?<Button onClick={()=>setLogin(true)}>Entrar no financeiro</Button>:canApprove?<Button disabled={reasons.length>0} onClick={()=>setApproval(true)}>Aprovar repasse</Button>:null}</PageHeader>
  <div className="title-status"><StatusBadge>{transfer.status}</StatusBadge><span>{transfer.id}</span></div>
+ {rows.length>1&&<div className="toolbar"><Select value={transfer.id} onValueChange={setTransferId}><SelectTrigger aria-label="Selecionar demonstrativo"><SelectValue/></SelectTrigger><SelectContent>{rows.map(t=><SelectItem key={t.id} value={t.id}>{t.id} · {t.property_name} · {periodName(t.period)}</SelectItem>)}</SelectContent></Select></div>}
  {(reasons.length>0||!account.bank_connected)&&<div className="alert-box transfer-notice"><AlertCircle/><div><b>Repasse bloqueado{transfer.approved_at?' para execução':''}</b><ul>{reasons.map(r=><li key={r}>{r}</li>)}{!account.bank_connected&&<li>Conta de origem não conectada. Nenhum dinheiro será enviado.</li>}</ul></div></div>}
  <div className="detail-grid"><div><section className="panel statement"><SectionTitle title="Demonstrativo financeiro" subtitle={transfer.property_name}/><div className="info-grid"><Info label="Proprietário" value={transfer.owner_name}/><Info label="Imóvel" value={transfer.property_name}/><Info label="Contrato" value={transfer.contract_id}/><Info label="Data prevista" value={date(transfer.due_date)}/></div><h3>Receitas</h3><Line label="Aluguel bruto" value={money(transfer.gross_cents)}/><h3>Despesas e deduções</h3><Line label="Despesas" value={'−'+money(transfer.expenses_cents)}/><Line label="Taxa de administração" value={'−'+money(transfer.fee_cents)}/><div className="statement-total"><span>Repasse líquido</span><b>{money(transfer.net_cents??0)}</b></div></section>
  <Timeline title="Histórico da operação" items={demo?[[date(transfer.created_at),'Registro demonstrativo · sem operações financeiras']]:audit.length?audit.map(e=>[new Date(e.created_at).toLocaleString('pt-BR'),`${e.event} · Responsável: ${e.actor_id??'Sistema'}${e.transaction_id?' · Transação: '+e.transaction_id:''}`]):[[date(transfer.created_at),'Nenhuma operação financeira registrada']]}/></div>
