@@ -84,6 +84,11 @@ const statusTone: Record<string, string> = {
   Atrasado: "danger",
   Expirado: "danger",
   Bloqueado: "danger",
+  Falhou: "danger",
+  "Pronto para repasse": "success",
+  "Em validação": "info",
+  Agendado: "info",
+  Cancelado: "neutral",
 };
 
 export function StatusBadge({ children }: { children: string }) {
@@ -527,7 +532,7 @@ export function Dashboard() {
   );
 }
 
-function SectionTitle({
+export function SectionTitle({
   title,
   subtitle,
   action,
@@ -1693,7 +1698,7 @@ function DetailSection({ title, items }: { title: string; items: Array<[string, 
     </section>
   );
 }
-function Info({ label, value }: { label: string; value: string }) {
+export function Info({ label, value }: { label: string; value: string }) {
   return (
     <div className="info">
       <span>{label}</span>
@@ -1701,7 +1706,7 @@ function Info({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-function Timeline({ title, items }: { title: string; items: Array<[string, string]> }) {
+export function Timeline({ title, items }: { title: string; items: Array<[string, string]> }) {
   return (
     <section className="panel timeline">
       <SectionTitle title={title} />
@@ -1717,7 +1722,7 @@ function Timeline({ title, items }: { title: string; items: Array<[string, strin
     </section>
   );
 }
-function Line({ label, value }: { label: string; value: string }) {
+export function Line({ label, value }: { label: string; value: string }) {
   return (
     <div className="statement-line">
       <span>{label}</span>
