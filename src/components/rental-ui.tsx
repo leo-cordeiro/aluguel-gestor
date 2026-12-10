@@ -8,17 +8,23 @@ import {
   Bell,
   CalendarClock,
   Check,
+  CircleCheck,
+  CircleMinus,
+  Clock,
   ChevronDown,
   Command,
   Download,
   FileText,
   HelpCircle,
+  Info as InfoIcon,
   Menu,
   MoreHorizontal,
+  OctagonAlert,
   Plus,
   Search,
   Settings,
   ShieldCheck,
+  TriangleAlert,
   X,
 } from "lucide-react";
 import {
@@ -96,10 +102,27 @@ const statusTone: Record<string, string> = {
   Cancelado: "neutral",
 };
 
+// Cada tom de status tem um ícone de forma diferente, para que o significado não dependa
+// só da cor (WCAG 1.4.1 · daltonismo): círculo com check, triângulo, octógono, "i", relógio.
+const toneIcon = {
+  success: CircleCheck,
+  warning: TriangleAlert,
+  orange: Clock,
+  danger: OctagonAlert,
+  info: InfoIcon,
+  neutral: CircleMinus,
+} as const;
+
+export function ToneIcon({ tone, className }: { tone?: string | undefined; className?: string }) {
+  const Icon = toneIcon[tone as keyof typeof toneIcon] ?? CircleMinus;
+  return <Icon aria-hidden className={className} />;
+}
+
 export function StatusBadge({ children }: { children: string }) {
+  const tone = statusTone[children] ?? "neutral";
   return (
-    <span className={cn("status", `status-${statusTone[children] ?? "neutral"}`)}>
-      <span className="status-dot" />
+    <span className={cn("status", `status-${tone}`)}>
+      <ToneIcon tone={tone} className="status-icon" />
       {children}
     </span>
   );
@@ -143,8 +166,13 @@ export function Kpi({
         <MoreHorizontal size={16} />
       </div>
       <strong
-        className={cn(tone === "danger" && "text-danger", tone === "success" && "text-success")}
+        className={cn(
+          "kpi-value",
+          tone === "danger" && "text-danger",
+          tone === "success" && "text-success",
+        )}
       >
+        {tone && <ToneIcon tone={tone} className="kpi-tone-icon" />}
         {value}
       </strong>
       {detail && <small>{detail}</small>}
@@ -377,6 +405,14 @@ function SearchDialog({
   );
 }
 
+// Séries do gráfico financeiro. Cores em --series-1..3 (paleta segura para daltonismo);
+// "Previsto" também leva hachura, para ser reconhecido sem depender da cor.
+const chartSeries = [
+  { key: "e", label: "Previsto", className: "series-expected" },
+  { key: "r", label: "Recebido", className: "series-received" },
+  { key: "t", label: "Repassado", className: "series-transferred" },
+] as const;
+
 export function Dashboard() {
   const data = [
     { m: "Abr", e: 205, r: 196, t: 181 },
@@ -458,32 +494,75 @@ export function Dashboard() {
               </select>
             }
           />
-          <div className="chart-legend">
-            <span>
-              <i className="legend expected" />
-              Previsto
-            </span>
-            <span>
-              <i className="legend received" />
-              Recebido
-            </span>
-            <span>
-              <i className="legend transferred" />
-              Repassado
-            </span>
+          <div className="chart-legend" aria-hidden>
+            {chartSeries.map((s) => (
+              <span key={s.key}>
+                <i className={cn("legend", s.className)} />
+                {s.label}
+              </span>
+            ))}
           </div>
-          <div className="chart">
+          <div
+            className="chart"
+            role="group"
+            aria-label="Visão financeira mensal, em milhares de reais"
+          >
             {data.map((d) => (
-              <div className="chart-col" key={d.m}>
-                <div className="bars">
-                  <i style={{ height: `${d.e / 2.6}px` }} className="bar expected" />
-                  <i style={{ height: `${d.r / 2.6}px` }} className="bar received" />
-                  <i style={{ height: `${d.t / 2.6}px` }} className="bar transferred" />
+              <div
+                className="chart-col"
+                key={d.m}
+                tabIndex={0}
+                aria-label={`${d.m}: ${chartSeries.map((s) => `${s.label} R$ ${d[s.key]} mil`).join(", ")}`}
+              >
+                <div className="bars" aria-hidden>
+                  {chartSeries.map((s) => (
+                    <i
+                      key={s.key}
+                      style={{ height: `${d[s.key] / 2.6}px` }}
+                      className={cn("bar", s.className)}
+                    />
+                  ))}
                 </div>
-                <span>{d.m}</span>
+                <span aria-hidden>{d.m}</span>
+                <div className="chart-tip" aria-hidden>
+                  <b>{d.m}</b>
+                  {chartSeries.map((s) => (
+                    <span key={s.key}>
+                      <i className={cn("legend", s.className)} />
+                      {s.label}
+                      <b>R$ {d[s.key]} mil</b>
+                    </span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
+          <details className="chart-table">
+            <summary>Ver dados em tabela</summary>
+            <table>
+              <caption className="sr-only">Visão financeira mensal, em milhares de reais</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mês</th>
+                  {chartSeries.map((s) => (
+                    <th scope="col" key={s.key}>
+                      {s.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((d) => (
+                  <tr key={d.m}>
+                    <th scope="row">{d.m}</th>
+                    {chartSeries.map((s) => (
+                      <td key={s.key}>R$ {d[s.key]} mil</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
         </section>
         <section className="panel activity">
           <SectionTitle
@@ -556,6 +635,12 @@ export function SectionTitle({
     </div>
   );
 }
+const attentionLabel: Record<string, string> = {
+  danger: "Urgente",
+  warning: "Atenção",
+  orange: "Aguardando você",
+};
+
 function Attention({
   tone,
   icon,
@@ -575,6 +660,10 @@ function Attention({
     <div className={cn("attention", `attention-${tone}`)}>
       <span className="attention-icon">{icon}</span>
       <div>
+        <span className={cn("attention-tag", `status-${tone}`)}>
+          <ToneIcon tone={tone} />
+          {attentionLabel[tone] ?? "Atenção"}
+        </span>
         <b>{title}</b>
         <p>{detail}</p>
         <Link to={to}>
@@ -1076,7 +1165,7 @@ export function ContractDetail() {
               ["Próximo pagamento", "10 de outubro", "success"],
             ].map((x) => (
               <div className="event-row" key={x[0]}>
-                <span className={cn("event-dot", x[2])} />
+                <ToneIcon tone={x[2]} className={cn("event-icon", x[2])} />
                 <div>
                   <b>{x[0]}</b>
                   <p>{x[1]}</p>
@@ -1655,21 +1744,22 @@ function Notifications() {
         ["Atenção", "Contrato próximo do vencimento", "Casa 18 vence em 53 dias.", "1 h"],
         ["Informativo", "Pagamento recebido", "R$ 4.105 de Roberto Almeida.", "2 h"],
         ["Informativo", "Repasse disponível", "Mariana Silva pode receber R$ 22.928.", "3 h"],
-      ].map((x, i) => (
-        <div className="notification-row" key={x[1]}>
-          <span
-            className={cn("notification-icon", i === 0 ? "danger" : i < 3 ? "warning" : "info")}
-          >
-            <Bell />
-          </span>
-          <div>
-            <small>{x[0]}</small>
-            <b>{x[1]}</b>
-            <p>{x[2]}</p>
+      ].map((x, i) => {
+        const tone = i === 0 ? "danger" : i < 3 ? "warning" : "info";
+        return (
+          <div className="notification-row" key={x[1]}>
+            <span className={cn("notification-icon", tone)}>
+              <ToneIcon tone={tone} />
+            </span>
+            <div>
+              <small className={`notification-tag-${tone}`}>{x[0]}</small>
+              <b>{x[1]}</b>
+              <p>{x[2]}</p>
+            </div>
+            <time>{x[3]}</time>
           </div>
-          <time>{x[3]}</time>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
