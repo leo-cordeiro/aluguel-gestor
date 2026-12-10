@@ -100,6 +100,12 @@ const statusTone: Record<string, string> = {
   "Em validação": "info",
   Agendado: "info",
   Cancelado: "neutral",
+  "Prazo indeterminado": "info",
+  "Aviso de saída": "warning",
+  "Aguardando assinaturas": "warning",
+  Encerrado: "neutral",
+  "Reajuste aplicado": "success",
+  "Valor mantido": "info",
 };
 
 // Cada tom de status tem um ícone de forma diferente, para que o significado não dependa
@@ -308,7 +314,7 @@ function QuickNew() {
           <Link to="/properties/new">Novo imóvel</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link to="/contracts">Novo contrato</Link>
+          <Link to="/contracts/new">Novo contrato</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/charges">Nova cobrança</Link>
@@ -1114,182 +1120,6 @@ export function PropertyDetail() {
   );
 }
 
-export function ContractDetail() {
-  const [renew, setRenew] = useState(false);
-  return (
-    <AppShell>
-      <div className="breadcrumb">
-        <Link to="/contracts">
-          <ArrowLeft />
-          Contratos
-        </Link>
-        <span>/</span>#48291
-      </div>
-      <PageHeader title="Contrato #48291" subtitle="Apartamento 302 · Roberto Almeida">
-        <Button variant="outline">Editar contrato</Button>
-        <Button onClick={() => setRenew(true)}>Iniciar renovação</Button>
-      </PageHeader>
-      <div className="title-status">
-        <StatusBadge>Ativo</StatusBadge>
-        <span>Vigência até 30 set 2027</span>
-      </div>
-      <div className="detail-grid">
-        <div>
-          <DetailSection
-            title="Informações do contrato"
-            items={[
-              ["Imóvel", "Apartamento 302"],
-              ["Inquilino", "Roberto Almeida"],
-              ["Proprietária", "Mariana Silva"],
-              ["Início", "01/10/2025"],
-              ["Término", "30/09/2027"],
-              ["Aluguel", "R$ 3.200"],
-              ["Índice", "IGP-M"],
-              ["Próximo reajuste", "01/10/2026"],
-              ["Vencimento", "Dia 10"],
-              ["Taxa de administração", "8%"],
-              ["Garantia", "Seguro-fiança"],
-            ]}
-          />
-          <Timeline
-            title="Linha do tempo do contrato"
-            items={[
-              ["Hoje", "Pagamento de setembro recebido"],
-              ["Em 14 dias", "Reajuste anual pelo IGP-M"],
-              ["Em 45 dias", "Janela de renovação abre"],
-              ["30 set 2027", "Término previsto"],
-            ]}
-          />
-        </div>
-        <aside>
-          <section className="panel">
-            <SectionTitle title="Próximos eventos" />
-            {[
-              ["Reajuste do aluguel", "Em 14 dias", "warning"],
-              ["Janela de renovação", "Em 45 dias", "warning"],
-              ["Próximo pagamento", "10 de outubro", "success"],
-            ].map((x) => (
-              <div className="event-row" key={x[0]}>
-                <ToneIcon tone={x[2]} className={cn("event-icon", x[2])} />
-                <div>
-                  <b>{x[0]}</b>
-                  <p>{x[1]}</p>
-                </div>
-                <ArrowRight />
-              </div>
-            ))}
-          </section>
-          <section className="panel quick-actions">
-            <SectionTitle title="Ações" />
-            <Button variant="outline">
-              <ContractIcon />
-              Gerar documento
-            </Button>
-            <Button variant="outline">
-              <ShieldCheck />
-              Enviar para assinatura
-            </Button>
-            <Button variant="outline" className="danger-outline">
-              Encerrar contrato
-            </Button>
-          </section>
-        </aside>
-      </div>
-      <RenewalDialog open={renew} onOpenChange={setRenew} />
-    </AppShell>
-  );
-}
-
-function RenewalDialog({
-  open,
-  onOpenChange,
-}: {
-  open: boolean;
-  onOpenChange: (v: boolean) => void;
-}) {
-  const [step, setStep] = useState(1);
-  const finish = () => {
-    if (step < 4) setStep(step + 1);
-    else {
-      toast.success("Renovação enviada para assinatura");
-      onOpenChange(false);
-      setStep(1);
-    }
-  };
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="wizard-dialog">
-        <DialogHeader>
-          <DialogTitle>Renovar contrato #48291</DialogTitle>
-          <DialogDescription>
-            Revise as condições antes de gerar o novo documento.
-          </DialogDescription>
-        </DialogHeader>
-        <Stepper step={step} labels={["Revisão", "Condições", "Documento", "Assinatura"]} />
-        {step === 1 && (
-          <div className="review-card">
-            <h3>Partes e imóvel</h3>
-            <Info label="Imóvel" value="Apartamento 302 · Savassi" />
-            <Info label="Inquilino" value="Roberto Almeida" />
-            <Info label="Proprietária" value="Mariana Silva" />
-            <Info label="Situação" value="Sem pendências" />
-          </div>
-        )}
-        {step === 2 && (
-          <div className="form-grid">
-            <Field label="Novo aluguel" value="R$ 3.384,00" />
-            <Field label="Nova vigência" value="01/10/2027 → 30/09/2029" />
-            <Field label="Índice de reajuste" value="IGP-M" />
-            <Field label="Dia de vencimento" value="10" />
-          </div>
-        )}
-        {step === 3 && (
-          <div className="document-preview">
-            <ContractIcon />
-            <div>
-              <b>Contrato de locação — renovação</b>
-              <p>Documento atualizado com as novas condições.</p>
-            </div>
-            <Button variant="outline">
-              <Download />
-              Visualizar PDF
-            </Button>
-          </div>
-        )}
-        {step === 4 && (
-          <div className="signature-review">
-            <ShieldCheck />
-            <h3>Pronto para assinatura</h3>
-            <p>O documento será enviado para Roberto Almeida e Mariana Silva.</p>
-            <div>
-              <Badge variant="outline">E-mail</Badge>
-              <Badge variant="outline">WhatsApp</Badge>
-            </div>
-          </div>
-        )}
-        <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => (step > 1 ? setStep(step - 1) : onOpenChange(false))}
-          >
-            {step > 1 ? "Voltar" : "Cancelar"}
-          </Button>
-          <Button onClick={finish}>
-            {step === 1
-              ? "Atualizar contrato"
-              : step === 2
-                ? "Gerar documento"
-                : step === 3
-                  ? "Enviar para assinatura"
-                  : "Confirmar envio"}
-            <ArrowRight />
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 export function ChargeDetail() {
   const [received, setReceived] = useState(false);
   const navigate = useNavigate();
@@ -1786,7 +1616,7 @@ function Tabs({ labels }: { labels: string[] }) {
     </div>
   );
 }
-function DetailSection({ title, items }: { title: string; items: Array<[string, string]> }) {
+export function DetailSection({ title, items }: { title: string; items: Array<[string, string]> }) {
   return (
     <section className="panel">
       <SectionTitle title={title} />
@@ -1830,7 +1660,7 @@ export function Line({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-function Field({ label, value }: { label: string; value: string }) {
+export function Field({ label, value }: { label: string; value: string }) {
   return (
     <label className="field">
       <span>{label}</span>
@@ -1838,7 +1668,7 @@ function Field({ label, value }: { label: string; value: string }) {
     </label>
   );
 }
-function Stepper({ step, labels }: { step: number; labels: string[] }) {
+export function Stepper({ step, labels }: { step: number; labels: string[] }) {
   return (
     <div className="stepper">
       {labels.map((l, i) => (

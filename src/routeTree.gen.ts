@@ -23,7 +23,9 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TenantsRouteImport } from './routes/tenants'
 import { Route as TransfersRouteImport } from './routes/transfers'
 import { Route as ChargesChargeIdRouteImport } from './routes/charges.$chargeId'
+import { Route as ContractsIndexRouteImport } from './routes/contracts.index'
 import { Route as ContractsContractIdRouteImport } from './routes/contracts.$contractId'
+import { Route as ContractsNewRouteImport } from './routes/contracts.new'
 import { Route as MaintenanceRequestIdRouteImport } from './routes/maintenance.$requestId'
 import { Route as PropertiesPropertyIdRouteImport } from './routes/properties.$propertyId'
 import { Route as PropertiesNewRouteImport } from './routes/properties.new'
@@ -100,9 +102,19 @@ const ChargesChargeIdRoute = ChargesChargeIdRouteImport.update({
   path: '/$chargeId',
   getParentRoute: () => ChargesRoute,
 } as any)
+const ContractsIndexRoute = ContractsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ContractsRoute,
+} as any)
 const ContractsContractIdRoute = ContractsContractIdRouteImport.update({
   id: '/$contractId',
   path: '/$contractId',
+  getParentRoute: () => ContractsRoute,
+} as any)
+const ContractsNewRoute = ContractsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
   getParentRoute: () => ContractsRoute,
 } as any)
 const MaintenanceRequestIdRoute = MaintenanceRequestIdRouteImport.update({
@@ -147,16 +159,17 @@ export interface FileRoutesByFullPath {
   '/transfers': typeof TransfersRouteWithChildren
   '/charges/$chargeId': typeof ChargesChargeIdRoute
   '/contracts/$contractId': typeof ContractsContractIdRoute
+  '/contracts/new': typeof ContractsNewRoute
   '/maintenance/$requestId': typeof MaintenanceRequestIdRoute
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/contracts/': typeof ContractsIndexRoute
   '/transfers/': typeof TransfersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/charges': typeof ChargesRouteWithChildren
-  '/contracts': typeof ContractsRouteWithChildren
   '/documents': typeof DocumentsRoute
   '/landlords': typeof LandlordsRoute
   '/maintenance': typeof MaintenanceRouteWithChildren
@@ -168,10 +181,12 @@ export interface FileRoutesByTo {
   '/tenants': typeof TenantsRoute
   '/charges/$chargeId': typeof ChargesChargeIdRoute
   '/contracts/$contractId': typeof ContractsContractIdRoute
+  '/contracts/new': typeof ContractsNewRoute
   '/maintenance/$requestId': typeof MaintenanceRequestIdRoute
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/contracts': typeof ContractsIndexRoute
   '/transfers': typeof TransfersIndexRoute
 }
 export interface FileRoutesById {
@@ -191,10 +206,12 @@ export interface FileRoutesById {
   '/transfers': typeof TransfersRouteWithChildren
   '/charges/$chargeId': typeof ChargesChargeIdRoute
   '/contracts/$contractId': typeof ContractsContractIdRoute
+  '/contracts/new': typeof ContractsNewRoute
   '/maintenance/$requestId': typeof MaintenanceRequestIdRoute
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/contracts/': typeof ContractsIndexRoute
   '/transfers/': typeof TransfersIndexRoute
 }
 export interface FileRouteTypes {
@@ -215,16 +232,17 @@ export interface FileRouteTypes {
     | '/transfers'
     | '/charges/$chargeId'
     | '/contracts/$contractId'
+    | '/contracts/new'
     | '/maintenance/$requestId'
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/contracts/'
     | '/transfers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/charges'
-    | '/contracts'
     | '/documents'
     | '/landlords'
     | '/maintenance'
@@ -236,10 +254,12 @@ export interface FileRouteTypes {
     | '/tenants'
     | '/charges/$chargeId'
     | '/contracts/$contractId'
+    | '/contracts/new'
     | '/maintenance/$requestId'
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/contracts'
     | '/transfers'
   id:
     | '__root__'
@@ -258,10 +278,12 @@ export interface FileRouteTypes {
     | '/transfers'
     | '/charges/$chargeId'
     | '/contracts/$contractId'
+    | '/contracts/new'
     | '/maintenance/$requestId'
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/contracts/'
     | '/transfers/'
   fileRoutesById: FileRoutesById
 }
@@ -381,11 +403,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChargesChargeIdRouteImport
       parentRoute: typeof ChargesRoute
     }
+    '/contracts/': {
+      id: '/contracts/'
+      path: '/'
+      fullPath: '/contracts/'
+      preLoaderRoute: typeof ContractsIndexRouteImport
+      parentRoute: typeof ContractsRoute
+    }
     '/contracts/$contractId': {
       id: '/contracts/$contractId'
       path: '/$contractId'
       fullPath: '/contracts/$contractId'
       preLoaderRoute: typeof ContractsContractIdRouteImport
+      parentRoute: typeof ContractsRoute
+    }
+    '/contracts/new': {
+      id: '/contracts/new'
+      path: '/new'
+      fullPath: '/contracts/new'
+      preLoaderRoute: typeof ContractsNewRouteImport
       parentRoute: typeof ContractsRoute
     }
     '/maintenance/$requestId': {
@@ -439,10 +475,14 @@ const ChargesRouteWithChildren =
 
 interface ContractsRouteChildren {
   ContractsContractIdRoute: typeof ContractsContractIdRoute
+  ContractsNewRoute: typeof ContractsNewRoute
+  ContractsIndexRoute: typeof ContractsIndexRoute
 }
 
 const ContractsRouteChildren: ContractsRouteChildren = {
   ContractsContractIdRoute: ContractsContractIdRoute,
+  ContractsNewRoute: ContractsNewRoute,
+  ContractsIndexRoute: ContractsIndexRoute,
 }
 
 const ContractsRouteWithChildren = ContractsRoute._addFileChildren(
