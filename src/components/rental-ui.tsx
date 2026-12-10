@@ -6,29 +6,34 @@ import {
   ArrowLeft,
   ArrowRight,
   Bell,
-  Building2,
   CalendarClock,
   Check,
   ChevronDown,
-  CircleDollarSign,
-  ClipboardCheck,
   Command,
   Download,
   FileText,
   HelpCircle,
-  Home,
-  Landmark,
   Menu,
   MoreHorizontal,
   Plus,
   Search,
   Settings,
   ShieldCheck,
-  Users,
-  WalletCards,
-  Wrench,
   X,
 } from "lucide-react";
+import {
+  ChargeIcon,
+  ContractIcon,
+  DocumentIcon,
+  LandlordIcon,
+  MaintenanceIcon,
+  OverviewIcon,
+  PaymentIcon,
+  PropertyIcon,
+  ReportIcon,
+  TenantIcon,
+  TransferIcon,
+} from "@/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -50,17 +55,17 @@ import { cn } from "@/lib/utils";
 import { charges, contracts, maintenance, properties, transferRows } from "@/lib/rental-data";
 
 const nav = [
-  ["/", "Visão geral", Home],
-  ["/properties", "Imóveis", Building2],
-  ["/contracts", "Contratos", FileText],
-  ["/charges", "Cobranças", CircleDollarSign],
-  ["/payments", "Pagamentos", WalletCards],
-  ["/transfers", "Repasses", Landmark],
-  ["/maintenance", "Manutenções", Wrench],
-  ["/landlords", "Proprietários", Users],
-  ["/tenants", "Inquilinos", Users],
-  ["/documents", "Documentos", FileText],
-  ["/reports", "Relatórios", ClipboardCheck],
+  ["/", "Visão geral", OverviewIcon],
+  ["/properties", "Imóveis", PropertyIcon],
+  ["/contracts", "Contratos", ContractIcon],
+  ["/charges", "Cobranças", ChargeIcon],
+  ["/payments", "Pagamentos", PaymentIcon],
+  ["/transfers", "Repasses", TransferIcon],
+  ["/maintenance", "Manutenções", MaintenanceIcon],
+  ["/landlords", "Proprietários", LandlordIcon],
+  ["/tenants", "Inquilinos", TenantIcon],
+  ["/documents", "Documentos", DocumentIcon],
+  ["/reports", "Relatórios", ReportIcon],
   ["/settings", "Configurações", Settings],
 ] as const;
 
@@ -166,7 +171,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside className={cn("sidebar", menu && "sidebar-open")}>
         <div className="brand">
           <span className="brand-mark">
-            <Building2 />
+            <PropertyIcon />
           </span>
           <span>
             <b>Locatto</b>
@@ -409,7 +414,7 @@ export function Dashboard() {
         <div className="attention-grid">
           <Attention
             tone="danger"
-            icon={<CircleDollarSign />}
+            icon={<ChargeIcon />}
             title="8 pagamentos em atraso"
             detail="R$ 27.400 pendentes"
             to="/charges"
@@ -433,7 +438,7 @@ export function Dashboard() {
           />
           <Attention
             tone="orange"
-            icon={<Wrench />}
+            icon={<MaintenanceIcon />}
             title="7 manutenções aguardam aprovação"
             detail="R$ 8.460 em orçamentos"
             to="/maintenance"
@@ -498,7 +503,7 @@ export function Dashboard() {
           ].map((x, i) => (
             <div className="activity-row" key={x[0]}>
               <span className={cn("activity-icon", i === 0 || i === 3 ? "positive" : "")}>
-                {i === 2 ? <Wrench /> : i === 1 ? <FileText /> : <Check />}
+                {i === 2 ? <MaintenanceIcon /> : i === 1 ? <ContractIcon /> : <Check />}
               </span>
               <div>
                 <b>{x[0]}</b>
@@ -937,7 +942,7 @@ export function PropertyDetail() {
         <Button variant="outline">Editar</Button>
         <Button variant="outline">Adicionar despesa</Button>
         <Button>
-          <Wrench />
+          <MaintenanceIcon />
           Criar manutenção
         </Button>
       </PageHeader>
@@ -1083,7 +1088,7 @@ export function ContractDetail() {
           <section className="panel quick-actions">
             <SectionTitle title="Ações" />
             <Button variant="outline">
-              <FileText />
+              <ContractIcon />
               Gerar documento
             </Button>
             <Button variant="outline">
@@ -1146,7 +1151,7 @@ function RenewalDialog({
         )}
         {step === 3 && (
           <div className="document-preview">
-            <FileText />
+            <ContractIcon />
             <div>
               <b>Contrato de locação — renovação</b>
               <p>Documento atualizado com as novas condições.</p>
@@ -1616,7 +1621,7 @@ function Reports() {
         ].map((x) => (
           <section className="panel" key={x[0] as string}>
             <span className="report-icon">
-              <ClipboardCheck />
+              <ReportIcon />
             </span>
             <h2>{x[0]}</h2>
             {(x[1] as string[]).map((y) => (
