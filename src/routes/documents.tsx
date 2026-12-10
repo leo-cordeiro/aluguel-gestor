@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GenericPage } from "@/components/rental-ui";
+import { DocumentsPage } from "@/components/ops-ui";
 export const Route = createFileRoute("/documents")({
   head: () => ({
     meta: [
@@ -14,5 +14,5 @@ export const Route = createFileRoute("/documents")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <GenericPage kind="documents" />,
+  component: DocumentsPage,
 });
