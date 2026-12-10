@@ -6,3 +6,5 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
+# Ícones gerados pela skill generate-icons (não editar à mão)
+src/icons/src

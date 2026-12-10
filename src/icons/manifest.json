@@ -1,0 +1,127 @@
+{
+  "name": "@aluguel/icons",
+  "style": "aluguel-outline",
+  "framework": "react",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "overview",
+      "label": "Visão geral",
+      "group": "navigation",
+      "tags": [
+        "painel",
+        "dashboard",
+        "início"
+      ],
+      "component": "OverviewIcon"
+    },
+    {
+      "name": "property",
+      "label": "Imóveis",
+      "group": "navigation",
+      "tags": [
+        "imóvel",
+        "prédio",
+        "building"
+      ],
+      "component": "PropertyIcon"
+    },
+    {
+      "name": "contract",
+      "label": "Contratos",
+      "group": "navigation",
+      "tags": [
+        "contrato",
+        "assinatura"
+      ],
+      "component": "ContractIcon"
+    },
+    {
+      "name": "document",
+      "label": "Documentos",
+      "group": "navigation",
+      "tags": [
+        "pasta",
+        "arquivo",
+        "folder"
+      ],
+      "component": "DocumentIcon"
+    },
+    {
+      "name": "charge",
+      "label": "Cobranças",
+      "group": "navigation",
+      "tags": [
+        "boleto",
+        "fatura",
+        "cobrança"
+      ],
+      "component": "ChargeIcon"
+    },
+    {
+      "name": "payment",
+      "label": "Pagamentos",
+      "group": "navigation",
+      "tags": [
+        "carteira",
+        "pagamento",
+        "wallet"
+      ],
+      "component": "PaymentIcon"
+    },
+    {
+      "name": "transfer",
+      "label": "Repasses",
+      "group": "navigation",
+      "tags": [
+        "repasse",
+        "envio",
+        "proprietário"
+      ],
+      "component": "TransferIcon"
+    },
+    {
+      "name": "maintenance",
+      "label": "Manutenções",
+      "group": "navigation",
+      "tags": [
+        "caixa de ferramentas",
+        "reparo"
+      ],
+      "component": "MaintenanceIcon"
+    },
+    {
+      "name": "landlord",
+      "label": "Proprietários",
+      "group": "navigation",
+      "tags": [
+        "proprietário",
+        "dono",
+        "chave"
+      ],
+      "component": "LandlordIcon"
+    },
+    {
+      "name": "tenant",
+      "label": "Inquilinos",
+      "group": "navigation",
+      "tags": [
+        "inquilino",
+        "morador",
+        "locatário"
+      ],
+      "component": "TenantIcon"
+    },
+    {
+      "name": "report",
+      "label": "Relatórios",
+      "group": "navigation",
+      "tags": [
+        "relatório",
+        "gráfico",
+        "indicadores"
+      ],
+      "component": "ReportIcon"
+    }
+  ]
+}

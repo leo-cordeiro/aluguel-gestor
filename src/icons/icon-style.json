@@ -1,0 +1,41 @@
+{
+  "name": "aluguel-outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "prefix": "ag",
+  "stroke": { "width": 2, "linecap": "round", "linejoin": "round" },
+  "radius": { "outer": 2, "inner": 1 },
+  "tones": { "line": { "fallbackOpacity": 1 } },
+  "palette": {
+    "light": {
+      "default":  { "line": { "hex": "#5A6874", "token": "--muted-foreground" } },
+      "hover":    { "line": { "hex": "#101C25", "token": "--foreground" } },
+      "active":   { "line": { "hex": "#00726F", "token": "--primary" } },
+      "disabled": { "line": "#B7BFC5" }
+    },
+    "dark": {
+      "default":  { "line": { "hex": "#90A1B9", "token": "--muted-foreground" } },
+      "hover":    { "line": { "hex": "#F8FAFC", "token": "--foreground" } },
+      "active":   { "line": { "hex": "#E2E8F0", "token": "--primary" } },
+      "disabled": { "line": "#444E5E" }
+    }
+  },
+  "sizes": [16, 17, 20, 24],
+  "darkMode": "class",
+  "darkSelector": [".dark"],
+  "context": {
+    "font": "'DM Sans', ui-sans-serif, system-ui, sans-serif",
+    "radius": 6, "brand": "#00726F", "onBrand": "#F8FAFC",
+    "surface": "#F5F7FA", "sidebar": "#FFFFFF", "text": "#101C25", "border": "#D8DFE4",
+    "surfaceDark": "#020618", "sidebarDark": "#0F172B", "textDark": "#F8FAFC", "borderDark": "#1D293D"
+  },
+  "rationale": [
+    { "decision": "outline, stroke 2, round caps/joins", "because": "the app uses Lucide (line, stroke 2) in 20 files; the new set must sit next to it as one family", "source": "src/components/rental-ui.tsx:4" },
+    { "decision": "corner radius 2 (inner 1)", "because": "--radius is 0.5rem and most components use rounded-md (6 px): soft, not pill-shaped", "source": "src/styles.css:74" },
+    { "decision": "default = --muted-foreground, hover = --foreground, active = --primary", "because": "exactly the sidebar link states", "source": "src/styles.css:178-181" },
+    { "decision": "brand teal #00726F", "because": "--primary (also --ring); --sidebar-primary is an unused shadcn default", "source": "src/styles.css:81" },
+    { "decision": "sizes 16/17/20/24", "because": "nav icons render at 17 px, most inline icons at 16 px", "source": "src/styles.css:179" },
+    { "decision": "dark mode via .dark", "because": "@custom-variant dark (&:is(.dark *))", "source": "src/styles.css:5" }
+  ]
+}
