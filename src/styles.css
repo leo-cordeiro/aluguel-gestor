@@ -424,3 +424,32 @@
   .event-icon.tone-warning { color: var(--warning); }
   .event-icon.tone-success { color: var(--success); }
 }
+
+/* Fluxos de Imóveis, Proprietários e Inquilinos */
+@layer components {
+  .owner-chip { display: inline-block; margin: 0 4px 4px 0; border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; font-size: 11px; white-space: nowrap; }
+  .link-button { padding: 0; background: none; text-align: left; cursor: pointer; }
+  table.compact td { padding: 8px 10px; font-size: 12px; }
+  table.compact th { padding: 0 10px; }
+  table.compact .native-select { height: 30px; min-width: 130px; font-size: 12px; }
+  .key-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--border); padding: 10px 0; }
+  .key-row:first-of-type { border-top: 0; }
+  .key-row > div { flex: 1; min-width: 160px; }
+  .key-row b { font-size: 12px; }
+  .key-row p { color: var(--muted-foreground); font-size: 11px; }
+  .inspection-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .inspection-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; }
+  .inspection-row > span:not(.status) { flex: 1; color: var(--muted-foreground); }
+  .inspection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-height: 320px; overflow-y: auto; }
+  .inspection-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted-foreground); }
+  .screening-result { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--border); border-left-width: 4px; border-radius: 6px; padding: 10px 12px; font-size: 12px; }
+  .screening-result ul { margin: 0; padding-left: 18px; }
+  .screening-result .status { align-self: flex-start; }
+  .verdict-aprovado { border-left-color: var(--success); }
+  .verdict-aprovado-com-garantia { border-left-color: var(--warning-fill); }
+  .verdict-reprovado { border-left-color: var(--danger-strong); }
+  td small + small { margin-top: 2px; }
+  .detail-grid > div > *, .detail-grid > aside > * { min-width: 0; }
+  .table-scroll table.compact { min-width: 560px; }
+  @media (max-width: 760px) { .inspection-grid { grid-template-columns: 1fr 1fr; } }
+}

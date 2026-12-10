@@ -190,7 +190,7 @@ function build(): Contract[] {
       property: "Sala 603",
       address: "Av. Afonso Pena, 3000 — Centro, Belo Horizonte",
       kind: "comercial",
-      owners: [{ name: "Ricardo Martins", doc: "•••.554.012-••", share: 100 }],
+      owners: [{ name: "Martins Participações Ltda.", doc: "45.112.908/0001-33", share: 100 }],
       tenants: [{ name: "Alves & Prado Advogados Ltda.", doc: "12.345.678/0001-90" }],
       tenantIsCompany: true,
       rentCents: 420000,
