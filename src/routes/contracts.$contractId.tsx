@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ContractDetail } from "@/components/rental-ui";
+import { ContractDetailPage } from "@/components/contracts-ui";
 export const Route = createFileRoute("/contracts/$contractId")({
-  head: () => ({
+  head: ({ params }) => ({
     meta: [
-      { title: "Contrato #48291 — Locatto" },
-      { name: "description", content: "Condições, eventos e renovação do contrato de locação." },
-      { property: "og:title", content: "Contrato #48291 — Locatto" },
+      { title: `Contrato #${params.contractId} — Locatto` },
       {
-        property: "og:description",
-        content: "Condições, eventos e renovação do contrato de locação.",
+        name: "description",
+        content: "Condições, reajuste, renovação e rescisão do contrato de locação.",
       },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: ContractDetail,
+  component: ContractRoute,
 });
+function ContractRoute() {
+  const { contractId } = Route.useParams();
+  return <ContractDetailPage contractId={contractId} />;
+}
