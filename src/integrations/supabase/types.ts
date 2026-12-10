@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -40,6 +40,7 @@ export type Database = {
           status: string
           transaction_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           approved_at?: string | null
@@ -55,7 +56,7 @@ export type Database = {
           fee_cents?: number
           gross_cents: number
           id: string
-          net_cents?: number | null
+          net_cents?: never
           owner_name: string
           owner_slug: string
           period: string
@@ -80,7 +81,7 @@ export type Database = {
           fee_cents?: number
           gross_cents?: number
           id?: string
-          net_cents?: number | null
+          net_cents?: never
           owner_name?: string
           owner_slug?: string
           period?: string
@@ -108,6 +109,7 @@ export type Database = {
           masked_account: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           available_cents?: number
           bank_connected?: boolean
@@ -133,6 +135,7 @@ export type Database = {
           transaction_id: string | null
           transfer_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -166,15 +169,16 @@ export type Database = {
           created_at: string
           id: string
           ids: string[]
-          result: Json
+          result: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           actor_id: string
           created_at?: string
           id: string
           ids: string[]
-          result: Json
+          result: NonNullable<Json>
         }
         Update: {
           account_id?: string
@@ -182,7 +186,7 @@ export type Database = {
           created_at?: string
           id?: string
           ids?: string[]
-          result?: Json
+          result?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -201,6 +205,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           id?: string
