@@ -22,6 +22,7 @@ import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TenantsRouteImport } from './routes/tenants'
 import { Route as TransfersRouteImport } from './routes/transfers'
+import { Route as ChargesIndexRouteImport } from './routes/charges.index'
 import { Route as ChargesChargeIdRouteImport } from './routes/charges.$chargeId'
 import { Route as ContractsIndexRouteImport } from './routes/contracts.index'
 import { Route as ContractsContractIdRouteImport } from './routes/contracts.$contractId'
@@ -98,6 +99,11 @@ const TransfersRoute = TransfersRouteImport.update({
   id: '/transfers',
   path: '/transfers',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ChargesIndexRoute = ChargesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ChargesRoute,
 } as any)
 const ChargesChargeIdRoute = ChargesChargeIdRouteImport.update({
   id: '/$chargeId',
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/charges/': typeof ChargesIndexRoute
   '/contracts/': typeof ContractsIndexRoute
   '/maintenance/': typeof MaintenanceIndexRoute
   '/properties/': typeof PropertiesIndexRoute
@@ -183,7 +190,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/charges': typeof ChargesRouteWithChildren
   '/documents': typeof DocumentsRoute
   '/landlords': typeof LandlordsRoute
   '/notifications': typeof NotificationsRoute
@@ -198,6 +204,7 @@ export interface FileRoutesByTo {
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/charges': typeof ChargesIndexRoute
   '/contracts': typeof ContractsIndexRoute
   '/maintenance': typeof MaintenanceIndexRoute
   '/properties': typeof PropertiesIndexRoute
@@ -225,6 +232,7 @@ export interface FileRoutesById {
   '/properties/$propertyId': typeof PropertiesPropertyIdRoute
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
+  '/charges/': typeof ChargesIndexRoute
   '/contracts/': typeof ContractsIndexRoute
   '/maintenance/': typeof MaintenanceIndexRoute
   '/properties/': typeof PropertiesIndexRoute
@@ -253,6 +261,7 @@ export interface FileRouteTypes {
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/charges/'
     | '/contracts/'
     | '/maintenance/'
     | '/properties/'
@@ -260,7 +269,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/charges'
     | '/documents'
     | '/landlords'
     | '/notifications'
@@ -275,6 +283,7 @@ export interface FileRouteTypes {
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/charges'
     | '/contracts'
     | '/maintenance'
     | '/properties'
@@ -301,6 +310,7 @@ export interface FileRouteTypes {
     | '/properties/$propertyId'
     | '/properties/new'
     | '/transfers/$ownerId'
+    | '/charges/'
     | '/contracts/'
     | '/maintenance/'
     | '/properties/'
@@ -416,6 +426,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TransfersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/charges/': {
+      id: '/charges/'
+      path: '/'
+      fullPath: '/charges/'
+      preLoaderRoute: typeof ChargesIndexRouteImport
+      parentRoute: typeof ChargesRoute
+    }
     '/charges/$chargeId': {
       id: '/charges/$chargeId'
       path: '/$chargeId'
@@ -498,10 +515,12 @@ declare module '@tanstack/react-router' {
 
 interface ChargesRouteChildren {
   ChargesChargeIdRoute: typeof ChargesChargeIdRoute
+  ChargesIndexRoute: typeof ChargesIndexRoute
 }
 
 const ChargesRouteChildren: ChargesRouteChildren = {
   ChargesChargeIdRoute: ChargesChargeIdRoute,
+  ChargesIndexRoute: ChargesIndexRoute,
 }
 
 const ChargesRouteWithChildren =

@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ChargeDetail } from "@/components/rental-ui";
+import { ChargeDetailPage } from "@/components/billing-ui";
 export const Route = createFileRoute("/charges/$chargeId")({
-  head: () => ({
+  head: ({ params }) => ({
     meta: [
-      { title: "Cobrança #92831 — Locatto" },
-      { name: "description", content: "Composição e conciliação da cobrança de aluguel." },
-      { property: "og:title", content: "Cobrança #92831 — Locatto" },
-      { property: "og:description", content: "Composição e conciliação da cobrança de aluguel." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: `Cobrança #${params.chargeId} — Locatto` },
+      { name: "description", content: "Composição, encargos, régua de cobrança e acordos." },
     ],
   }),
-  component: ChargeDetail,
+  component: ChargeRoute,
 });
+function ChargeRoute() {
+  const { chargeId } = Route.useParams();
+  return <ChargeDetailPage chargeId={chargeId} />;
+}

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ListingPage } from "@/components/rental-ui";
+import { PaymentsPage } from "@/components/billing-ui";
 export const Route = createFileRoute("/payments")({
   head: () => ({
     meta: [
@@ -11,5 +11,5 @@ export const Route = createFileRoute("/payments")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ListingPage type="payments" />,
+  component: PaymentsPage,
 });
