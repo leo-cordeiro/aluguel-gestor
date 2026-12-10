@@ -25,7 +25,7 @@ O Locatto segue a WCAG 2.1 nível AA para cor e é pensado para quem tem daltoni
 
 3. **Gráficos** usam `--series-1..3` (azul, laranja, verde-água), paleta validada para os três
    tipos de daltonismo (ΔE ≥ 12 entre todos os pares). Além da cor:
-   - "Previsto" tem hachura a 45° e "Repassado" hachura a 135°; "Recebido" é sólido;
+   - a legenda fica sempre visível acima do gráfico;
    - cada mês mostra os valores ao passar o mouse ou focar com o teclado;
    - "Ver dados em tabela" abre os números completos (também lidos por leitores de tela).
    - Para uma 4ª série, não invente cor: agrupe em "Outros" ou divida em gráficos menores.

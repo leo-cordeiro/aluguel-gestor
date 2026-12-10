@@ -406,7 +406,7 @@ function SearchDialog({
 }
 
 // Séries do gráfico financeiro. Cores em --series-1..3 (paleta segura para daltonismo);
-// "Previsto" também leva hachura, para ser reconhecido sem depender da cor.
+// os valores também aparecem no tooltip de cada mês e em "Ver dados em tabela".
 const chartSeries = [
   { key: "e", label: "Previsto", className: "series-expected" },
   { key: "r", label: "Recebido", className: "series-received" },
