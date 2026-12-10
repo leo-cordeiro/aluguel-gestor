@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ListingPage } from "@/components/rental-ui";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 export const Route = createFileRoute("/properties")({
   head: () => ({
     meta: [
@@ -14,5 +13,5 @@ export const Route = createFileRoute("/properties")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ListingPage type="properties" />,
+  component: Outlet,
 });

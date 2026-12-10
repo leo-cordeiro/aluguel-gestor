@@ -106,6 +106,18 @@ const statusTone: Record<string, string> = {
   Encerrado: "neutral",
   "Reajuste aplicado": "success",
   "Valor mantido": "info",
+  Aprovado: "success",
+  "Aprovado com garantia": "warning",
+  Reprovado: "danger",
+  "Sem autorização": "neutral",
+  "Em dia": "success",
+  Verificada: "success",
+  "Titular diferente": "danger",
+  "Fora do prazo": "danger",
+  "Com retirada": "info",
+  Devolvida: "neutral",
+  Assinada: "success",
+  "Sem assinatura": "warning",
 };
 
 // Cada tom de status tem um ícone de forma diferente, para que o significado não dependa
@@ -1025,98 +1037,6 @@ function MobileRecord({ type, row }: { type: string; row: any }) {
       <strong>{row.rent ?? row.amount ?? row.net ?? row.cost}</strong>
       <ArrowRight />
     </div>
-  );
-}
-
-export function PropertyDetail() {
-  return (
-    <AppShell>
-      <div className="breadcrumb">
-        <Link to="/properties">
-          <ArrowLeft />
-          Imóveis
-        </Link>
-        <span>/</span>Apartamento 302
-      </div>
-      <PageHeader title="Apartamento 302" subtitle="Rua Pernambuco, 1234 — Savassi, Belo Horizonte">
-        <Button variant="outline">Editar</Button>
-        <Button variant="outline">Adicionar despesa</Button>
-        <Button>
-          <MaintenanceIcon />
-          Criar manutenção
-        </Button>
-      </PageHeader>
-      <div className="title-status">
-        <StatusBadge>Ocupado</StatusBadge>
-        <span>Código IMO-00302</span>
-      </div>
-      <Tabs
-        labels={["Visão geral", "Contrato", "Financeiro", "Manutenção", "Documentos", "Histórico"]}
-      />
-      <div className="detail-grid">
-        <div>
-          <DetailSection
-            title="Características do imóvel"
-            items={[
-              ["Tipo", "Apartamento"],
-              ["Quartos", "3"],
-              ["Banheiros", "2"],
-              ["Área", "94 m²"],
-              ["Aluguel mensal", "R$ 3.200"],
-              ["Condomínio", "R$ 780"],
-              ["IPTU", "R$ 180"],
-              ["Mobiliado", "Não"],
-            ]}
-          />
-          <section className="panel">
-            <SectionTitle
-              title="Locação atual"
-              action={
-                <Button variant="outline" size="sm" asChild>
-                  <Link to="/contracts/$contractId" params={{ contractId: "48291" }}>
-                    Ver contrato
-                  </Link>
-                </Button>
-              }
-            />
-            <div className="tenant-block">
-              <span className="avatar large">RA</span>
-              <div>
-                <b>Roberto Almeida</b>
-                <p>roberto.almeida@email.com.br · (31) 99842-1176</p>
-              </div>
-              <StatusBadge>Ativo</StatusBadge>
-            </div>
-            <div className="info-grid">
-              <Info label="Período" value="01/10/2025 → 30/09/2027" />
-              <Info label="Próximo vencimento" value="10 de outubro" />
-              <Info label="Garantia" value="Seguro-fiança" />
-            </div>
-          </section>
-        </div>
-        <aside>
-          <section className="panel">
-            <SectionTitle title="Resumo financeiro" />
-            <Info label="Aluguel mensal" value="R$ 3.200" />
-            <Info label="Despesas médias" value="R$ 960" />
-            <Info label="Taxa de administração" value="8%" />
-            <div className="net-row">
-              <span>Repasse ao proprietário</span>
-              <b>R$ 2.240</b>
-            </div>
-          </section>
-          <Timeline
-            title="Histórico do imóvel"
-            items={[
-              ["10 set 2026", "Pagamento recebido"],
-              ["15 ago 2026", "Manutenção solicitada"],
-              ["10 jan 2026", "Aluguel reajustado"],
-              ["01 out 2025", "Contrato iniciado"],
-            ]}
-          />
-        </aside>
-      </div>
-    </AppShell>
   );
 }
 

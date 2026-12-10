@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PropertyDetail } from "@/components/rental-ui";
+import { PropertyDetailPage } from "@/components/registry-ui";
 export const Route = createFileRoute("/properties/$propertyId")({
   head: () => ({
     meta: [
@@ -11,5 +11,9 @@ export const Route = createFileRoute("/properties/$propertyId")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: PropertyDetail,
+  component: PropertyRoute,
 });
+function PropertyRoute() {
+  const { propertyId } = Route.useParams();
+  return <PropertyDetailPage propertyId={propertyId} />;
+}
