@@ -130,6 +130,20 @@ const statusTone: Record<string, string> = {
   Assinado: "success",
   Vencido: "danger",
   "Vence em breve": "warning",
+  Paga: "success",
+  Aberta: "info",
+  Atrasada: "danger",
+  "Paga parcialmente": "warning",
+  "Em acordo": "info",
+  "Vence hoje": "warning",
+  Exato: "success",
+  Parcial: "warning",
+  "A maior": "warning",
+  Duplicado: "danger",
+  "Sem identificação": "danger",
+  Conciliado: "success",
+  "Crédito gerado": "info",
+  Devolução: "neutral",
 };
 
 // Cada tom de status tem um ícone de forma diferente, para que o significado não dependa
@@ -420,12 +434,8 @@ function SearchDialog({
               <Link to="/tenants" onClick={() => onOpenChange(false)}>
                 {result("Inquilino", "Roberto Almeida", "CPF •••.582.746-••")}
               </Link>
-              <Link
-                to="/charges/$chargeId"
-                params={{ chargeId: "92831" }}
-                onClick={() => onOpenChange(false)}
-              >
-                {result("Cobrança", "Outubro 2026 · R$ 4.105", "Vence em 10 out")}
+              <Link to="/charges" onClick={() => onOpenChange(false)}>
+                {result("Cobranças", "Cobranças de Roberto Almeida", "Apartamento 302")}
               </Link>
             </>
           )}
@@ -1049,95 +1059,6 @@ function MobileRecord({ type, row }: { type: string; row: any }) {
       <strong>{row.rent ?? row.amount ?? row.net ?? row.cost}</strong>
       <ArrowRight />
     </div>
-  );
-}
-
-export function ChargeDetail() {
-  const [received, setReceived] = useState(false);
-  const navigate = useNavigate();
-  return (
-    <AppShell>
-      <div className="breadcrumb">
-        <Link to="/charges">
-          <ArrowLeft />
-          Cobranças
-        </Link>
-        <span>/</span>#92831
-      </div>
-      <PageHeader title="Cobrança #92831" subtitle="Outubro de 2026 · Apartamento 302">
-        <Button variant="outline">Enviar lembrete</Button>
-        <Button onClick={() => setReceived(true)}>Registrar recebimento</Button>
-      </PageHeader>
-      <div className="detail-grid">
-        <div>
-          <section className="panel statement">
-            <SectionTitle title="Composição da cobrança" />
-            <Line label="Aluguel base" value="R$ 3.200" />
-            <Line label="Condomínio" value="R$ 780" />
-            <Line label="IPTU" value="R$ 180" />
-            <Line label="Seguro" value="R$ 45" />
-            <Line label="Desconto de pontualidade" value="−R$ 100" />
-            <div className="statement-total">
-              <span>Total</span>
-              <b>R$ 4.105</b>
-            </div>
-          </section>
-          <Timeline
-            title="Histórico"
-            items={[
-              ["22 set", "Cobrança gerada"],
-              ["23 set", "Boleto enviado"],
-              ["Hoje", "Aguardando pagamento"],
-            ]}
-          />
-        </div>
-        <aside>
-          <section className="panel">
-            <SectionTitle title="Resumo" />
-            <Info label="Inquilino" value="Roberto Almeida" />
-            <Info label="Imóvel" value="Apartamento 302" />
-            <Info label="Vencimento" value="10/10/2026" />
-            <Info label="Forma" value="PIX ou boleto" />
-            <Info label="Situação" value="Pendente" />
-            <Button variant="outline" className="full">
-              Copiar código PIX
-            </Button>
-            <Button variant="outline" className="full">
-              <Download />
-              Baixar boleto
-            </Button>
-          </section>
-        </aside>
-      </div>
-      <Dialog open={received} onOpenChange={setReceived}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Registrar pagamento recebido?</DialogTitle>
-            <DialogDescription>Confirme os dados para conciliar esta cobrança.</DialogDescription>
-          </DialogHeader>
-          <div className="form-grid">
-            <Field label="Valor recebido" value="R$ 4.105,00" />
-            <Field label="Data" value="22/09/2026" />
-            <Field label="Forma" value="PIX" />
-            <Field label="Conta de destino" value="Conta operacional · 4831" />
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setReceived(false)}>
-              Cancelar
-            </Button>
-            <Button
-              onClick={() => {
-                toast.success("Pagamento conciliado com sucesso");
-                setReceived(false);
-                navigate({ to: "/transfers" });
-              }}
-            >
-              Conciliar e liberar repasse
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </AppShell>
   );
 }
 

@@ -467,3 +467,14 @@
   .stage-list { margin-bottom: 18px; }
   @media (max-width: 900px) { .quote-form { grid-template-columns: 1fr 1fr; } .template-grid { grid-template-columns: 1fr; } }
 }
+
+/* Fluxos de Cobranças e Pagamentos */
+@layer components {
+  tr.muted td { color: var(--muted-foreground); }
+  .settled-panel { margin-top: 16px; }
+  td small.text-danger { color: var(--danger); }
+}
+@layer components {
+  .table-scroll table.compact.fit { min-width: 0; }
+  table.fit td small { white-space: normal; }
+}
