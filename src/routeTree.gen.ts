@@ -26,6 +26,7 @@ import { Route as ChargesChargeIdRouteImport } from './routes/charges.$chargeId'
 import { Route as ContractsIndexRouteImport } from './routes/contracts.index'
 import { Route as ContractsContractIdRouteImport } from './routes/contracts.$contractId'
 import { Route as ContractsNewRouteImport } from './routes/contracts.new'
+import { Route as MaintenanceIndexRouteImport } from './routes/maintenance.index'
 import { Route as MaintenanceRequestIdRouteImport } from './routes/maintenance.$requestId'
 import { Route as PropertiesIndexRouteImport } from './routes/properties.index'
 import { Route as PropertiesPropertyIdRouteImport } from './routes/properties.$propertyId'
@@ -118,6 +119,11 @@ const ContractsNewRoute = ContractsNewRouteImport.update({
   path: '/new',
   getParentRoute: () => ContractsRoute,
 } as any)
+const MaintenanceIndexRoute = MaintenanceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MaintenanceRoute,
+} as any)
 const MaintenanceRequestIdRoute = MaintenanceRequestIdRouteImport.update({
   id: '/$requestId',
   path: '/$requestId',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
   '/contracts/': typeof ContractsIndexRoute
+  '/maintenance/': typeof MaintenanceIndexRoute
   '/properties/': typeof PropertiesIndexRoute
   '/transfers/': typeof TransfersIndexRoute
 }
@@ -179,7 +186,6 @@ export interface FileRoutesByTo {
   '/charges': typeof ChargesRouteWithChildren
   '/documents': typeof DocumentsRoute
   '/landlords': typeof LandlordsRoute
-  '/maintenance': typeof MaintenanceRouteWithChildren
   '/notifications': typeof NotificationsRoute
   '/payments': typeof PaymentsRoute
   '/reports': typeof ReportsRoute
@@ -193,6 +199,7 @@ export interface FileRoutesByTo {
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
   '/contracts': typeof ContractsIndexRoute
+  '/maintenance': typeof MaintenanceIndexRoute
   '/properties': typeof PropertiesIndexRoute
   '/transfers': typeof TransfersIndexRoute
 }
@@ -219,6 +226,7 @@ export interface FileRoutesById {
   '/properties/new': typeof PropertiesNewRoute
   '/transfers/$ownerId': typeof TransfersOwnerIdRoute
   '/contracts/': typeof ContractsIndexRoute
+  '/maintenance/': typeof MaintenanceIndexRoute
   '/properties/': typeof PropertiesIndexRoute
   '/transfers/': typeof TransfersIndexRoute
 }
@@ -246,6 +254,7 @@ export interface FileRouteTypes {
     | '/properties/new'
     | '/transfers/$ownerId'
     | '/contracts/'
+    | '/maintenance/'
     | '/properties/'
     | '/transfers/'
   fileRoutesByTo: FileRoutesByTo
@@ -254,7 +263,6 @@ export interface FileRouteTypes {
     | '/charges'
     | '/documents'
     | '/landlords'
-    | '/maintenance'
     | '/notifications'
     | '/payments'
     | '/reports'
@@ -268,6 +276,7 @@ export interface FileRouteTypes {
     | '/properties/new'
     | '/transfers/$ownerId'
     | '/contracts'
+    | '/maintenance'
     | '/properties'
     | '/transfers'
   id:
@@ -293,6 +302,7 @@ export interface FileRouteTypes {
     | '/properties/new'
     | '/transfers/$ownerId'
     | '/contracts/'
+    | '/maintenance/'
     | '/properties/'
     | '/transfers/'
   fileRoutesById: FileRoutesById
@@ -434,6 +444,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContractsNewRouteImport
       parentRoute: typeof ContractsRoute
     }
+    '/maintenance/': {
+      id: '/maintenance/'
+      path: '/'
+      fullPath: '/maintenance/'
+      preLoaderRoute: typeof MaintenanceIndexRouteImport
+      parentRoute: typeof MaintenanceRoute
+    }
     '/maintenance/$requestId': {
       id: '/maintenance/$requestId'
       path: '/$requestId'
@@ -508,10 +525,12 @@ const ContractsRouteWithChildren = ContractsRoute._addFileChildren(
 
 interface MaintenanceRouteChildren {
   MaintenanceRequestIdRoute: typeof MaintenanceRequestIdRoute
+  MaintenanceIndexRoute: typeof MaintenanceIndexRoute
 }
 
 const MaintenanceRouteChildren: MaintenanceRouteChildren = {
   MaintenanceRequestIdRoute: MaintenanceRequestIdRoute,
+  MaintenanceIndexRoute: MaintenanceIndexRoute,
 }
 
 const MaintenanceRouteWithChildren = MaintenanceRoute._addFileChildren(

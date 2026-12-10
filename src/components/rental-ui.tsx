@@ -118,6 +118,18 @@ const statusTone: Record<string, string> = {
   Devolvida: "neutral",
   Assinada: "success",
   "Sem assinatura": "warning",
+  Triagem: "info",
+  Orçamentos: "info",
+  "Aprovação do proprietário": "warning",
+  Agendamento: "info",
+  "Em execução": "orange",
+  "Lançamento financeiro": "info",
+  "Recusado pelo proprietário": "danger",
+  Rascunho: "neutral",
+  "Assinatura parcial": "warning",
+  Assinado: "success",
+  Vencido: "danger",
+  "Vence em breve": "warning",
 };
 
 // Cada tom de status tem um ícone de forma diferente, para que o significado não dependa
@@ -1384,7 +1396,7 @@ export function GenericPage({
         )}
       </PageHeader>
       {kind === "reports" ? (
-        <Reports />
+        <ReportsGrid />
       ) : kind === "notifications" ? (
         <Notifications />
       ) : (
@@ -1443,7 +1455,7 @@ function GenericDirectory({ kind }: { kind: string }) {
     </div>
   );
 }
-function Reports() {
+export function ReportsGrid() {
   return (
     <>
       <div className="toolbar">
